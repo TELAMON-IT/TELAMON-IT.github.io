@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stafett integritetspolicy</title>
+<style>
+  :root { --bg: #ffffff; --fg: #1b1c1e; --muted: #5d6066; --rule: #e1e3e6; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #131416; --fg: #e6e7e9; --muted: #a2a6ad; --rule: #2c2e32; } }
+  body { background: var(--bg); color: var(--fg); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; margin: 0; }
+  main { max-width: 42rem; margin: 0 auto; padding: 2rem 16px 4rem; }
+  h1 { font-size: 1.6rem; margin-bottom: .25rem; }
+  h2 { font-size: 1.1rem; margin-top: 2rem; border-top: 1px solid var(--rule); padding-top: 1.25rem; }
+  .meta { color: var(--muted); margin-top: 0; }
+  a { color: inherit; }
+</style>
+</head>
+<body>
+<main>
+<h1>Stafett integritetspolicy</h1>
+<p class="meta">App: Stafett (<code>se.telamon.stafett</code>) · Utgivare: TELAMON · Senast ändrad: 12 december 2026 · <a href="../" lang="en">In English</a></p>
+
+<p>Stafett är en chattapp för MeshCore-radior: du parar ihop din egen radio med telefonen och skriver i kanaler och
+direktmeddelanden som går från radio till radio. Kort sagt: <strong>Stafett skickar ingenting till oss eller till någon
+annan.</strong> Appen har ingen server och inget konto, och den använder inte internet: den har inte Androids behörighet för
+internet.</p>
+
+<h2>Det här gör appen inte</h2>
+<ul>
+  <li>Ingen reklam, inga reklamnätverk och inget reklam-id.</li>
+  <li>Ingen statistik eller analys, och inga automatiska felrapporter.</li>
+  <li>Inga spårnings- eller datainsamlings-SDK:er från tredje part.</li>
+  <li>Inget konto, ingen inloggning och ingen insamling av e-postadresser.</li>
+  <li>Ingen platsspårning och ingen plats i bakgrunden.</li>
+  <li>Ingen åtkomst till kontakter, bilder, kamera eller mikrofon.</li>
+  <li>Ingen försäljning eller delning av data. Vi har ingen server, så det finns inget att sälja eller dela.</li>
+</ul>
+
+<h2>Data som stannar i telefonen</h2>
+<ul>
+  <li><strong>Meddelanden, kontakter, kanaler och inställningar</strong> sparas i appens privata lagring i telefonen och i
+  din MeshCore-radio. Vi tar aldrig emot dem. De ingår inte i Androids säkerhetskopiering till molnet.</li>
+  <li><strong>Ditt land.</strong> Appen behöver veta vilket land du är i för att välja rätt radioregion och
+  radioinställningar. Den frågar Android om mobilnätets land, vilket inte kräver någon behörighet. Bara om telefonen saknar
+  mobilnät (inget SIM-kort, bara wifi) frågar den en gång om ungefärlig plats: den senaste position telefonen redan känner
+  till slås upp i en karta som är inbyggd i appen och glöms sedan. Positionen sparas aldrig och skickas aldrig.</li>
+</ul>
+<p>Avinstallerar du appen raderas det den sparat i telefonen. Det som är sparat i radion ligger kvar tills du ändrar det i
+radion.</p>
+
+<h2>Data som lämnar telefonen</h2>
+<ul>
+  <li><strong>Det du skickar till andra.</strong> Ett meddelande du skriver går via Bluetooth eller USB till din egen radio,
+  och radion sänder det till andras radior. Kanal- och direktmeddelanden krypteras av MeshCore; den publika kanalens nyckel
+  är allmänt känd, så alla med en MeshCore-radio kan läsa den publika kanalen. Radions namn, och en position om radion är
+  inställd att dela en, skickas av radion som en del av hur MeshCore fungerar.</li>
+  <li><strong>Felrapporter, bara om du vill.</strong> Efter ett fel sparar appen en kort text (appversion, telefonmodell,
+  radiomodell, vilken sorts fel; inga meddelanden, namn, nycklar eller positioner) och erbjuder den vid nästa start. Den
+  skickas bara om du själv delar den, till exempel med e-post.</li>
+  <li><strong>Länkar.</strong> Startguiden länkar till MeshCore-gemenskapers webbplatser. De öppnas i din webbläsare och har
+  egna integritetspolicyer.</li>
+</ul>
+
+<h2>Behörigheter</h2>
+<ul>
+  <li><strong>Enheter i närheten (Bluetooth)</strong>: för att hitta och ansluta till din radio.</li>
+  <li><strong>Ungefärlig plats</strong>: bara på en telefon utan mobilnät, en gång, för att hitta ditt land (se ovan). På
+  Android 11 och äldre kräver Android dessutom plats för att söka efter Bluetooth-enheter.</li>
+  <li><strong>Notiser</strong> och en <strong>förgrundstjänst (ansluten enhet)</strong>: för att visa nya meddelanden och hålla
+  anslutningen till radion öppen med skärmen avstängd, med en synlig notis.</li>
+</ul>
+
+<h2>Barn</h2>
+<p>Stafett riktar sig inte till barn.</p>
+
+<h2>Ändringar</h2>
+<p>Om en framtida version hanterar data på ett annat sätt uppdateras den här sidan innan den versionen släpps, och datumet
+ovan ändras.</p>
+
+<h2>Kontakt</h2>
+<p>Stafett ges ut av TELAMON (AB TELAMON IT KONSULT, Sverige). Frågor om den här policyn: <a href="mailto:stafett@telamon.it">stafett@telamon.it</a>.</p>
+</main>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stafett privacy policy</title>
+<style>
+  :root { --bg: #ffffff; --fg: #1b1c1e; --muted: #5d6066; --rule: #e1e3e6; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #131416; --fg: #e6e7e9; --muted: #a2a6ad; --rule: #2c2e32; } }
+  body { background: var(--bg); color: var(--fg); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; margin: 0; }
+  main { max-width: 42rem; margin: 0 auto; padding: 2rem 16px 4rem; }
+  h1 { font-size: 1.6rem; margin-bottom: .25rem; }
+  h2 { font-size: 1.1rem; margin-top: 2rem; border-top: 1px solid var(--rule); padding-top: 1.25rem; }
+  .meta { color: var(--muted); margin-top: 0; }
+  a { color: inherit; }
+</style>
+</head>
+<body>
+<main>
+<h1>Stafett privacy policy</h1>
+<p class="meta">App: Stafett (<code>se.telamon.stafett</code>) · Publisher: TELAMON · Last updated: 12 December 2026 · <a href="sv/" lang="sv">På svenska</a></p>
+
+<p>Stafett is a chat app for MeshCore radios: you pair your own radio with the phone and write in channels and direct
+messages that travel radio to radio. In short: <strong>Stafett sends nothing to us or to anyone else.</strong> It has no
+server and no account, and it does not use the internet: the app does not have Android's internet permission.</p>
+
+<h2>What the app does not do</h2>
+<ul>
+  <li>No ads, no ad networks and no advertising ID.</li>
+  <li>No analytics or usage statistics, and no automatic crash reporting.</li>
+  <li>No tracking or third-party data-collection SDKs.</li>
+  <li>No account, sign-in or email collection.</li>
+  <li>No location tracking, and no location in the background.</li>
+  <li>No access to contacts, photos, camera or microphone.</li>
+  <li>No selling or sharing of data. We have no server, so there is nothing to sell or share.</li>
+</ul>
+
+<h2>Data that stays on your phone</h2>
+<ul>
+  <li><strong>Messages, contacts, channels and settings</strong> are stored in the app's private storage on your phone
+  and in your MeshCore radio. We never receive them. They are not included in Android's cloud backup.</li>
+  <li><strong>Your country.</strong> The app needs the country you are in to choose the right radio region and settings.
+  It asks Android for the mobile network's country, which needs no permission. Only if your phone has no mobile network
+  (no SIM card, Wi-Fi only) does it ask once for approximate location: the last position the phone already knows is
+  looked up in a map built into the app, and then forgotten. The position is never stored and never sent.</li>
+</ul>
+<p>Uninstalling the app deletes what it stored on the phone. What is stored in your radio stays there until you change it
+in the radio.</p>
+
+<h2>Data that leaves your phone</h2>
+<ul>
+  <li><strong>What you send to other people.</strong> A message you write goes over Bluetooth or USB to your own radio,
+  and your radio sends it over the air to other people's radios. Channel and direct messages are encrypted by MeshCore;
+  the public channel's key is publicly known, so anyone with a MeshCore radio can read the public channel. Your radio's
+  name, and a position if your radio is set to share one, are sent by your radio as part of how MeshCore works.</li>
+  <li><strong>Error reports, only if you choose.</strong> After an error the app keeps one short text (app version, phone
+  model, radio model, the kind of error; no messages, names, keys or positions) and offers it at the next start. It is
+  sent only if you share it yourself, for example by email.</li>
+  <li><strong>Links.</strong> The first-run screen links to MeshCore community websites. They open in your browser and have
+  their own privacy policies.</li>
+</ul>
+
+<h2>Permissions</h2>
+<ul>
+  <li><strong>Nearby devices (Bluetooth)</strong>: to find and connect to your radio.</li>
+  <li><strong>Approximate location</strong>: only on a phone without a mobile network, asked once, to find your country (see
+  above). On Android 11 and older, Android also requires location for a Bluetooth search.</li>
+  <li><strong>Notifications</strong> and a <strong>foreground service (connected device)</strong>: to show new messages and
+  keep the connection to your radio open with the screen off, with a visible notification.</li>
+</ul>
+
+<h2>Children</h2>
+<p>Stafett is not directed at children.</p>
+
+<h2>Changes</h2>
+<p>If a future version handles data differently, this page will be updated before that version is released, and the date
+above will change.</p>
+
+<h2>Contact</h2>
+<p>Stafett is published by TELAMON (AB TELAMON IT KONSULT, Sweden). Questions about this policy: <a href="mailto:stafett@telamon.it">stafett@telamon.it</a>.</p>
+</main>
+</body>
+</html>
