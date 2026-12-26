@@ -18,12 +18,12 @@
 <body>
 <main>
 <h1>Stafett integritetspolicy</h1>
-<p class="meta">App: Stafett (<code>se.telamon.stafett</code>) · Utgivare: TELAMON · Senast ändrad: 12 december 2026 · <a href="../" lang="en">In English</a></p>
+<p class="meta">App: Stafett (<code>se.telamon.stafett</code>) · Utgivare: TELAMON · Senast ändrad: 26 december 2026 · <a href="../" lang="en">In English</a></p>
 
 <p>Stafett är en chattapp för MeshCore-radior: du parar ihop din egen radio med telefonen och skriver i kanaler och
-direktmeddelanden som går från radio till radio. Kort sagt: <strong>Stafett skickar ingenting till oss eller till någon
-annan.</strong> Appen har ingen server och inget konto, och den använder inte internet: den har inte Androids behörighet för
-internet.</p>
+direktmeddelanden som går från radio till radio. Kort sagt: <strong>vi får aldrig dina meddelanden, kontakter eller
+inställningar, och appen skickar aldrig meddelanden över internet.</strong> Det finns inget konto. Appen använder internet
+till tre saker: kartbilder, uppdateringar och Sveriges rekommenderade radioinställningar. De beskrivs nedan.</p>
 
 <h2>Det här gör appen inte</h2>
 <ul>
@@ -33,39 +33,83 @@ internet.</p>
   <li>Inget konto, ingen inloggning och ingen insamling av e-postadresser.</li>
   <li>Ingen platsspårning och ingen plats i bakgrunden.</li>
   <li>Ingen åtkomst till kontakter, bilder, kamera eller mikrofon.</li>
-  <li>Ingen försäljning eller delning av data. Vi har ingen server, så det finns inget att sälja eller dela.</li>
+  <li>Ingen försäljning av data.</li>
 </ul>
 
 <h2>Data som stannar i telefonen</h2>
 <ul>
-  <li><strong>Meddelanden, kontakter, kanaler och inställningar</strong> sparas i appens privata lagring i telefonen och i
-  din MeshCore-radio. Vi tar aldrig emot dem. De ingår inte i Androids säkerhetskopiering till molnet.</li>
+  <li><strong>Meddelanden, kontakter, kanaler, inställningar och tiden för ditt senaste larm</strong> sparas i appens
+  privata lagring i telefonen och i din MeshCore-radio. Telefonen sparar också dina anteckningar om personer och grupper,
+  dina kontakters tidigare namn, hur varje meddelande nådde dig och, om du ber om det, lösenordet till en repeater du sköter,
+  krypterat. De ingår inte i Androids säkerhetskopiering till molnet.</li>
   <li><strong>Ditt land.</strong> Appen behöver veta vilket land du är i för att välja rätt radioregion och
-  radioinställningar. Den frågar Android om mobilnätets land, vilket inte kräver någon behörighet. Bara om telefonen saknar
-  mobilnät (inget SIM-kort, bara wifi) frågar den en gång om ungefärlig plats: den senaste position telefonen redan känner
-  till slås upp i en karta som är inbyggd i appen och glöms sedan. Positionen sparas aldrig och skickas aldrig.</li>
+  radioinställningar. Den frågar Android om mobilnätets land, vilket inte kräver någon behörighet. Bara när telefonen saknar
+  mobilnät (inget SIM-kort, bara wifi, flygplansläge) använder den ungefärlig plats, och den ber om den behörigheten en gång.
+  Tillåter du det slås den senaste position telefonen redan känner till upp vid varje sådan start i en karta som är inbyggd i
+  appen, och glöms sedan. Annars används SIM-kortets land eller telefonens språk.</li>
+  <li><strong>Din position, om Android redan tillåter det.</strong> Kartan över ett meddelandes väg slutar där din telefon
+  är, och kontrollen av radions inställningar utgår från länet du är i. Båda läser den senaste position telefonen redan
+  känner till. Stafett ber inte om någon behörighet för det här, och varken sparar eller skickar positionen.</li>
 </ul>
 <p>Avinstallerar du appen raderas det den sparat i telefonen. Det som är sparat i radion ligger kvar tills du ändrar det i
 radion.</p>
 
-<h2>Data som lämnar telefonen</h2>
+<h2>När appen använder internet</h2>
+<p>Precis som på vilken webbplats som helst kan den som svarar se telefonens internetadress (IP-adress). Frågorna talar om att
+appen är Stafett. De innehåller inget namn, inget konto, inget id och inga meddelanden.</p>
+<ul>
+  <li><strong>Kartbilder, när en karta visas.</strong> De hämtas från OpenStreetMap, som då kan se vilket område som visas.
+  Det kan vara där du själv, eller personen eller radion på kartan, är. Några sidor visar en liten karta av sig själva: sidan
+  för en person vars position är känd, och sidan för en repeater du har loggat in på. Visas ingen karta hämtas ingenting.
+  Bilderna sparas i telefonen bara om du slår på ”Keep map tiles for offline use”, och du kan radera dem där.
+  Se <a href="https://osmfoundation.org/wiki/Privacy_Policy" hreflang="en">OpenStreetMaps integritetspolicy</a> (på
+  engelska).</li>
+  <li><strong>Uppdateringar.</strong> Har du installerat Stafett från GitHub frågar appen GitHub efter en nyare version när du
+  öppnar den, högst var 15:e minut medan den är på skärmen, och varje gång du öppnar inställningarna. Den nya versionen hämtas från GitHub när du väljer att
+  uppdatera. Se
+  <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" hreflang="en">GitHubs
+  integritetspolicy</a> (på engelska). Har du installerat den från Google Play frågar appen i stället Google Play i
+  telefonen.</li>
+  <li><strong>Sveriges rekommenderade inställningar.</strong> När du kontrollerar din radios inställningar, eller loggar in på
+  en repeater du sköter, hämtar appen de aktuella rekommendationerna från meshcoresverige.se, en webbplats som drivs av den
+  som gör Stafett. Frågan säger ingenting
+  om dig eller din radio. Jämförelsen görs i telefonen.</li>
+</ul>
+
+<h2>Annat som lämnar telefonen</h2>
 <ul>
   <li><strong>Det du skickar till andra.</strong> Ett meddelande du skriver går via Bluetooth eller USB till din egen radio,
-  och radion sänder det till andras radior. Kanal- och direktmeddelanden krypteras av MeshCore; den publika kanalens nyckel
-  är allmänt känd, så alla med en MeshCore-radio kan läsa den publika kanalen. Radions namn, och en position om radion är
-  inställd att dela en, skickas av radion som en del av hur MeshCore fungerar.</li>
-  <li><strong>Felrapporter, bara om du vill.</strong> Efter ett fel sparar appen en kort text (appversion, telefonmodell,
-  radiomodell, vilken sorts fel; inga meddelanden, namn, nycklar eller positioner) och erbjuder den vid nästa start. Den
-  skickas bara om du själv delar den, till exempel med e-post.</li>
-  <li><strong>Länkar.</strong> Startguiden länkar till MeshCore-gemenskapers webbplatser. De öppnas i din webbläsare och har
-  egna integritetspolicyer.</li>
+  och radion sänder det till andras radior. Kanal- och direktmeddelanden krypteras av MeshCore, men den
+  publika kanalens nyckel är allmänt känd, och den som känner till namnet på en hashtag-grupp, till exempel #sos, kan läsa
+  den. Andras radior kan skicka vidare det de hör, även till internet. Radions namn, och en position om radion är inställd
+  att dela en, skickas av radion som en del av hur MeshCore fungerar.</li>
+  <li><strong>Din region.</strong> Landet eller länet som hittas från din position kan bli radions region. Regionen sparas,
+  och radion skickar den med dina meddelanden. För länet sker det bara om du trycker på Fix i kontrollen av radions
+  inställningar.</li>
+  <li><strong>Ett nödlarm.</strong> Det går till alla inom räckhåll som har gruppen #sos, med radions namn och batterinivå,
+  och radions position om radion känner till den. Har du slagit på ”Send where I am” säger det i stället exakt var telefonen
+  är. Telefonens position läses då från det att du håller in larmknappen, medan appen försöker skicka larmet (högst tio
+  minuter), och efter det medan den letar efter din position (ungefär tio minuter till). Hittas positionen sent skickas den i
+  ett andra larm. Stafett sparar den inte. En behörighet du ger för det här används inte till något annat.</li>
+  <li><strong>Rapporter, bara om du vill.</strong> Efter ett fel sparar appen en kort text (tid, app- och Androidversion,
+  telefonmodell, radiomodell och firmware, vilken sorts fel och var i koden det hände; inga meddelanden, namn, nycklar eller
+  positioner) och erbjuder den vid nästa start. Du kan också skriva en rapport själv. Den skickas bara om du skickar den, till
+  exempel med e-post; vi får då texten och din e-postadress.</li>
+  <li><strong>Länkar.</strong> Appen länkar till webbplatser, till exempel MeshCore-gemenskapers. De öppnas i din webbläsare
+  och har egna integritetspolicyer. Länken till MeshMapper, en karta över radior, anger området för ditt land, aldrig något
+  noggrannare.</li>
 </ul>
 
 <h2>Behörigheter</h2>
 <ul>
   <li><strong>Enheter i närheten (Bluetooth)</strong>: för att hitta och ansluta till din radio.</li>
-  <li><strong>Ungefärlig plats</strong>: bara på en telefon utan mobilnät, en gång, för att hitta ditt land (se ovan). På
-  Android 11 och äldre kräver Android dessutom plats för att söka efter Bluetooth-enheter.</li>
+  <li><strong>Ungefärlig plats</strong>: bara när telefonen saknar mobilnät, och appen frågar en gång, för att hitta ditt land
+  (se ovan).</li>
+  <li><strong>Exakt plats</strong>: om du slår på ”Send where I am” för larmet. På Android 11 och äldre även för
+  Bluetooth-sökningen, eftersom Android kräver det.</li>
+  <li><strong>Internet</strong>: för de tre sakerna ovan.</li>
+  <li><strong>Installera appar</strong>, bara i versionen från GitHub: för att installera en uppdatering du har valt. Android
+  frågar dig först.</li>
   <li><strong>Notiser</strong> och en <strong>förgrundstjänst (ansluten enhet)</strong>: för att visa nya meddelanden och hålla
   anslutningen till radion öppen med skärmen avstängd, med en synlig notis.</li>
 </ul>
@@ -76,6 +120,9 @@ radion.</p>
 <h2>Ändringar</h2>
 <p>Om en framtida version hanterar data på ett annat sätt uppdateras den här sidan innan den versionen släpps, och datumet
 ovan ändras.</p>
+<p>26 december 2026: den här sidan sa att Stafett inte använder internet. Det har inte stämt sedan testversionen
+0.1.0-beta.9 den 20 december 2026. Nu säger sidan vad appen gör. Delen om ”Send where I am” gäller från versionen efter
+0.1.0-beta.21.</p>
 
 <h2>Kontakt</h2>
 <p>Stafett ges ut av TELAMON (AB TELAMON IT KONSULT, Sverige). Frågor om den här policyn: <a href="mailto:stafett@telamon.it">stafett@telamon.it</a>.</p>
